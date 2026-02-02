@@ -4,7 +4,8 @@ import "./MusicPlayer.css";
 
 export default function MusicPlayer() {
   const audioRef = useRef(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  //! plays automatically when website loads
+  const [isPlaying, setIsPlaying] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
@@ -43,7 +44,6 @@ export default function MusicPlayer() {
     const audio = audioRef.current;
     if (!audio) return;
 
-    audio.load();
     audio.play();
   }, [currentSongIndex]);
 
@@ -110,8 +110,9 @@ export default function MusicPlayer() {
   //TODO1: song list (aka playlist) on left side \done
   //TODO2: add more songs \done
   //TODO3: clear the code, separate into smaller components \ongoing
-  // TODO4: save current song index, repeat1, (optional?) current time, volume in local storage \done
-  //TODO5: autoupdate song list from a folder, maybe change music source to online links or webms \
+  //TODO4: save current song index, repeat1, (optional?) current time, volume in local storage \done
+  //TODO5: autoupdate song list from a folder, maybe change music source to online links or webms 
+  //* NEW BRANCH from TODO5 
 
   return (
     <>
